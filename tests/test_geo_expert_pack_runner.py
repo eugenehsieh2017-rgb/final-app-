@@ -17,6 +17,9 @@ def _dataset_for_pack(pack_id: str, tmp_path: Path) -> str:
 
 
 def test_all_packs_safe_run_with_dataset(tmp_path: Path, monkeypatch) -> None:
+    from plugins.geo_expert.adapters import rag_tools
+    class FakeClient: pass
+    monkeypatch.setattr(rag_tools, '_get_chroma_client', lambda: (FakeClient(), None))
     runtime_dir = tmp_path / "user_data_runtime"
     runtime_dir.mkdir(parents=True, exist_ok=True)
     monkeypatch.setattr(user_data_store, "get_runtime_user_data_dir", lambda: runtime_dir)
@@ -45,6 +48,9 @@ def test_all_packs_safe_run_with_dataset(tmp_path: Path, monkeypatch) -> None:
 
 
 def test_pack_runner_without_user_data_is_grounded(tmp_path: Path, monkeypatch) -> None:
+    from plugins.geo_expert.adapters import rag_tools
+    class FakeClient: pass
+    monkeypatch.setattr(rag_tools, '_get_chroma_client', lambda: (FakeClient(), None))
     runtime_dir = tmp_path / "user_data_runtime"
     runtime_dir.mkdir(parents=True, exist_ok=True)
     monkeypatch.setattr(user_data_store, "get_runtime_user_data_dir", lambda: runtime_dir)
@@ -60,6 +66,9 @@ def test_pack_runner_without_user_data_is_grounded(tmp_path: Path, monkeypatch) 
 
 
 def test_pack_runner_geotiff_request_stays_approval_gated(tmp_path: Path, monkeypatch) -> None:
+    from plugins.geo_expert.adapters import rag_tools
+    class FakeClient: pass
+    monkeypatch.setattr(rag_tools, '_get_chroma_client', lambda: (FakeClient(), None))
     runtime_dir = tmp_path / "user_data_runtime"
     runtime_dir.mkdir(parents=True, exist_ok=True)
     monkeypatch.setattr(user_data_store, "get_runtime_user_data_dir", lambda: runtime_dir)

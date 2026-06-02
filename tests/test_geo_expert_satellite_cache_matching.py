@@ -9,7 +9,8 @@ def _write_image(path) -> None:
     path.write_bytes(b"fake-image")
 
 
-def test_geo_expert_satellite_cache_matching_bbox_case_and_workflow(tmp_path) -> None:
+def test_geo_expert_satellite_cache_matching_bbox_case_and_workflow(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv('GEO_EXPERT_EO_CACHE_DIR', str(tmp_path / 'cache'))
     cache_dir = tmp_path / "cache"
     cache_dir.mkdir()
     bbox_image = cache_dir / "wf-002_scene.png"
@@ -48,7 +49,8 @@ def test_geo_expert_satellite_cache_matching_bbox_case_and_workflow(tmp_path) ->
     assert by_aoi["confidence"] > 0.5
 
 
-def test_geo_expert_satellite_cache_matching_latest_without_metadata_warning(tmp_path) -> None:
+def test_geo_expert_satellite_cache_matching_latest_without_metadata_warning(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv('GEO_EXPERT_EO_CACHE_DIR', str(tmp_path / 'cache'))
     cache_dir = tmp_path / "cache"
     cache_dir.mkdir()
     image_path = cache_dir / "latest.png"

@@ -14,7 +14,7 @@ def _load_module(path: Path):
 
 
 def test_geo_expert_probe_scripts_exist() -> None:
-    root = Path("C:/Users/34620/OneDrive/Desktop/final/scripts")
+    root = Path(__file__).resolve().parents[1] / "scripts"
     postgis = root / "probe_geo_expert_postgis.py"
     chromadb = root / "probe_geo_expert_chromadb.py"
     eo_cache = root / "probe_geo_expert_eo_cache.py"

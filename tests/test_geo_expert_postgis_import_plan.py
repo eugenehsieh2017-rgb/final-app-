@@ -5,7 +5,9 @@ from pathlib import Path
 from scripts.plan_geo_expert_postgis_import import build_import_plan
 
 
-def test_postgis_import_plan_detects_dump_and_geojson(tmp_path: Path) -> None:
+def test_postgis_import_plan_detects_dump_and_geojson(tmp_path: Path, monkeypatch) -> None:
+    from scripts import plan_geo_expert_postgis_import
+    monkeypatch.setattr(plan_geo_expert_postgis_import, "_public_relations", lambda: {"tables": [], "views": []})
     (tmp_path / "database").mkdir()
     dump_path = tmp_path / "database" / "geodb_export.dump"
     dump_path.write_bytes(b"dump")

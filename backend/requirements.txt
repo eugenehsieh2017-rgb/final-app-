@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+pydantic
+openai
+chromadb
+sentence-transformers
+python-docx

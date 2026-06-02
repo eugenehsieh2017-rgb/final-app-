@@ -167,12 +167,16 @@ def run_pack(pack_id: str, user_request: str, inputs: dict[str, Any] | None = No
         return loaded
     pack = dict(loaded["pack"])
 
+    sat_mode = "prepare_only" if mode == "dry_run" else "cache_only"
+    if mode == "production":
+        sat_mode = "preview"
+        
     satellite_evidence = acquire_satellite_preview(
         aoi=inputs.get("aoi") or inputs.get("bbox"),
         bbox=inputs.get("bbox"),
         case_id=str(inputs.get("case_id") or ""),
         workflow_id=str(inputs.get("workflow_id") or pack_id),
-        mode="prepare_only" if mode == "dry_run" else "cache_only",
+        mode=sat_mode,
     )
     dataset_ids = [str(item) for item in list(inputs.get("dataset_ids") or []) if str(item).strip()]
     user_rag = search_user_data(

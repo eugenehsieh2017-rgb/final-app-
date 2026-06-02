@@ -5,7 +5,8 @@ import json
 from plugins.geo_expert.adapters.satellite_tools import build_eo_cache_index, find_cached_satellite_image
 
 
-def test_sidecar_with_aoi_enables_bbox_overlap(tmp_path) -> None:
+def test_sidecar_with_aoi_enables_bbox_overlap(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv('GEO_EXPERT_EO_CACHE_DIR', str(tmp_path / 'cache'))
     cache_dir = tmp_path / "cache"
     cache_dir.mkdir()
     (cache_dir / "scene.png").write_bytes(b"img")
@@ -32,7 +33,8 @@ def test_sidecar_with_aoi_enables_bbox_overlap(tmp_path) -> None:
     assert payload["match_quality"] == "precise_aoi"
 
 
-def test_sidecar_without_aoi_cannot_use_bbox_overlap(tmp_path) -> None:
+def test_sidecar_without_aoi_cannot_use_bbox_overlap(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv('GEO_EXPERT_EO_CACHE_DIR', str(tmp_path / 'cache'))
     cache_dir = tmp_path / "cache"
     cache_dir.mkdir()
     (cache_dir / "scene.png").write_bytes(b"img")
@@ -51,7 +53,8 @@ def test_sidecar_without_aoi_cannot_use_bbox_overlap(tmp_path) -> None:
     assert payload["match_quality"] == "workflow_hint_only"
 
 
-def test_latest_fallback_still_warns(tmp_path) -> None:
+def test_latest_fallback_still_warns(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv('GEO_EXPERT_EO_CACHE_DIR', str(tmp_path / 'cache'))
     cache_dir = tmp_path / "cache"
     cache_dir.mkdir()
     (cache_dir / "scene.png").write_bytes(b"img")

@@ -7,7 +7,7 @@ from plugins.geo_expert.adapters.spatial_tools import _resolve_layer_name
 
 
 def test_geo_expert_postgis_layer_aliases() -> None:
-    path = Path("C:/Users/34620/OneDrive/Desktop/final/plugins/geo_expert/data/spatial/layer_aliases.json")
+    path = Path(__file__).resolve().parents[1] / "plugins" / "geo_expert" / "data" / "spatial" / "layer_aliases.json"
     payload = json.loads(path.read_text(encoding="utf-8"))
     assert isinstance(payload["cadastral_layer"], dict)
     assert payload["cadastral_layer"]["table"] == "public.cadastral_parcels"
